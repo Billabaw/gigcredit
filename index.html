@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b6b5e" />
+    <meta name="description" content="GigCredit — a simulated fintech lending app for delivery partners and gig workers." />
+    <title>GigCredit · Fintech Lending Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#welcome" aria-label="GigCredit home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>GigCredit</span>
+        </a>
+        <div class="topbar-meta">
+          <span class="secure-pill"><span class="dot"></span> Demo mode</span>
+          <button class="icon-button" id="resetButton" type="button" aria-label="Reset application" title="Reset demo">↺</button>
+        </div>
+      </header>
+
+      <main id="app" class="main-content">
+        <section class="screen active" data-screen="welcome" id="welcome">
+          <div class="welcome-grid">
+            <div class="welcome-copy">
+              <p class="eyebrow"><span class="eyebrow-line"></span> Individual Project · Fintech</p>
+              <h1>Small steps.<br /><em>Stronger days.</em></h1>
+              <p class="lead">A friendly, digital-first lending journey designed for the people who keep India moving.</p>
+              <div class="assignment-card">
+                <div class="assignment-badge">ASSIGNMENT BRIEF</div>
+                <div class="assignment-row"><span>Student</span><strong>Sourav Nayak</strong></div>
+                <div class="assignment-row"><span>Selected option</span><strong>Option 1 · Fintech Lending App</strong></div>
+                <div class="assignment-row"><span>Purpose</span><strong>Simulate a short-term loan journey for delivery partners and gig workers.</strong></div>
+              </div>
+              <button class="primary-button wide" type="button" data-next="signup">Explore the demo <span>→</span></button>
+              <p class="disclaimer"><span>ⓘ</span> Academic prototype only. All verification, eligibility checks, loan approval and UPI disbursement are simulated. Do not enter real personal data.</p>
+            </div>
+            <div class="welcome-visual" aria-label="Illustration of a gig worker receiving a digital loan">
+              <div class="sun-orb"></div>
+              <div class="visual-card visual-card-top"><span class="mini-icon">✓</span><div><strong>₹25,000</strong><small>illustrative limit</small></div></div>
+              <div class="rider-illustration">
+                <div class="helmet"></div><div class="rider-head"></div><div class="rider-body"></div><div class="rider-arm arm-one"></div><div class="rider-arm arm-two"></div>
+                <div class="bike-seat"></div><div class="bike-frame"></div><div class="bike-wheel wheel-one"></div><div class="bike-wheel wheel-two"></div><div class="bike-handle"></div>
+              </div>
+              <div class="visual-card visual-card-bottom"><span class="mini-icon mint">↗</span><div><strong>Funds on the way</strong><small>instant digital experience</small></div></div>
+              <div class="visual-spark spark-one">✦</div><div class="visual-spark spark-two">✦</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="signup" id="signup">
+          <div class="journey-layout">
+            <aside class="journey-aside">
+              <p class="eyebrow"><span class="eyebrow-line"></span> Step 01 of 07</p>
+              <h2>Let’s get you<br /><em>started.</em></h2>
+              <p>Enter a demo mobile number to begin. We will use it only inside this prototype.</p>
+              <div class="aside-note"><span>✦</span><div><strong>Built for gig workers</strong><small>Fast, transparent, no paperwork.</small></div></div>
+            </aside>
+            <div class="form-panel">
+              <div class="progress-track"><span style="width:14%"></span></div>
+              <p class="panel-kicker">Create your demo profile</p>
+              <h3>What’s your mobile number?</h3>
+              <p class="panel-subtitle">Use a fictional number such as 9876543210.</p>
+              <form id="signupForm" novalidate>
+                <label for="mobile">Mobile number</label>
+                <div class="input-with-prefix"><span>+91</span><input id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="98765 43210" autocomplete="off" required /></div>
+                <p class="field-hint" id="mobileHint">10 digits · demo only</p>
+                <button class="primary-button wide" type="submit">Send demo OTP <span>→</span></button>
+              </form>
+              <button class="text-button back-button" type="button" data-back="welcome">← Back</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="otp" id="otp">
+          <div class="journey-layout compact">
+            <aside class="journey-aside">
+              <p class="eyebrow"><span class="eyebrow-line"></span> Step 02 of 07</p>
+              <h2>A quick<br /><em>check-in.</em></h2>
+              <p>For this demo, the one-time password is always <strong>1234</strong>.</p>
+              <div class="code-hint"><span>1234</span><small>Demo OTP</small></div>
+            </aside>
+            <div class="form-panel">
+              <div class="progress-track"><span style="width:28%"></span></div>
+              <p class="panel-kicker">Verify your number</p>
+              <h3>Enter the 4-digit OTP</h3>
+              <p class="panel-subtitle">We sent a simulated code to <strong id="maskedMobile">+91 ••••• ••••</strong></p>
+              <form id="otpForm" novalidate>
+                <div class="otp-grid" aria-label="One time password">
+                  <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" required />
+                  <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" required />
+                  <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" required />
+                  <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" required />
+                </div>
+                <p class="field-hint error-message" id="otpHint"></p>
+                <button class="primary-button wide" type="submit">Verify OTP <span>→</span></button>
+              </form>
+              <button class="text-button back-button" type="button" data-back="signup">← Change number</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="consent" id="consent">
+          <div class="journey-layout compact">
+            <aside class="journey-aside">
+              <p class="eyebrow"><span class="eyebrow-line"></span> Step 03 of 07</p>
+              <h2>Your trust,<br /><em>your call.</em></h2>
+              <p>We keep the demo transparent. Review what you are agreeing to before moving ahead.</p>
+            </aside>
+            <div class="form-panel">
+              <div class="progress-track"><span style="width:42%"></span></div>
+              <p class="panel-kicker">Your permission matters</p>
+              <h3>Review &amp; consent</h3>
+              <p class="panel-subtitle">In a real product, we would ask for permission before accessing these details.</p>
+              <div class="consent-list">
+                <label class="check-row"><input type="checkbox" class="consent-check" /><span class="custom-check">✓</span><span><strong>Identity verification</strong><small>Use demo identity details to complete KYC.</small></span></label>
+                <label class="check-row"><input type="checkbox" class="consent-check" /><span class="custom-check">✓</span><span><strong>Credit assessment</strong><small>Use income and work details to assess eligibility.</small></span></label>
+                <label class="check-row"><input type="checkbox" class="consent-check" /><span class="custom-check">✓</span><span><strong>Digital communication</strong><small>Send simulated updates about this loan journey.</small></span></label>
+              </div>
+              <p class="field-hint error-message" id="consentHint"></p>
+              <button class="primary-button wide" id="consentButton" type="button">I agree &amp; continue <span>→</span></button>
+              <button class="text-button back-button" type="button" data-back="otp">← Back</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="eligibility" id="eligibility">
+          <div class="journey-layout compact">
+            <aside class="journey-aside">
+              <p class="eyebrow"><span class="eyebrow-line"></span> Step 04 of 07</p>
+              <h2>Make it<br /><em>personal.</em></h2>
+              <p>Tell us a little about your work. This is sample information for the classroom demo.</p>
+              <div class="aside-note"><span>◎</span><div><strong>Smart estimate</strong><small>Your offer updates as you type.</small></div></div>
+            </aside>
+            <div class="form-panel">
+              <div class="progress-track"><span style="width:56%"></span></div>
+              <p class="panel-kicker">A few demo details</p>
+              <h3>Help us understand your work</h3>
+              <form id="eligibilityForm" novalidate>
+                <label for="workType">Work category</label>
+                <select id="workType" required><option value="">Select your work</option><option>Delivery partner</option><option>Ride-hailing partner</option><option>Freelancer</option><option>Other gig worker</option></select>
+                <label for="income">Average monthly income</label>
+                <div class="input-with-prefix"><span>₹</span><input id="income" type="number" inputmode="numeric" min="10000" max="200000" placeholder="30000" required /></div>
+                <p class="field-hint">Suggested demo value: ₹30,000</p>
+                <button class="primary-button wide" type="submit">Check my offer <span>→</span></button>
+              </form>
+              <button class="text-button back-button" type="button" data-back="consent">← Back</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="offer" id="offer">
+          <div class="offer-shell">
+            <div class="offer-header">
+              <div><p class="eyebrow"><span class="eyebrow-line"></span> Step 05 of 07 · Your demo offer</p><h2>Room to move<br /><em>forward.</em></h2></div>
+              <div class="approval-chip"><span>✓</span> Eligible in demo</div>
+            </div>
+            <div class="offer-grid">
+              <div class="offer-main-card"><div class="offer-card-top"><span>Illustrative loan limit</span><span class="info-dot">i</span></div><strong class="amount">₹25,000</strong><p>Built for short-term needs with a simple repayment plan.</p><div class="offer-metrics"><div><span>Interest rate</span><strong>18% p.a.</strong></div><div><span>Tenure</span><strong>6 months</strong></div><div><span>Monthly EMI</span><strong>₹4,400</strong></div></div></div>
+              <div class="calculator-card"><div class="card-heading"><div><span class="card-label">Make it yours</span><h3>Choose an amount</h3></div><span class="amount-preview" id="amountPreview">₹25,000</span></div><input id="loanSlider" class="range-input" type="range" min="5000" max="25000" step="1000" value="25000" aria-label="Loan amount" /><div class="range-labels"><span>₹5,000</span><span>₹25,000</span></div><div class="term-row"><div><span>Repayment tenure</span><strong id="termValue">6 months</strong></div><div class="term-buttons"><button type="button" data-term="3">3m</button><button type="button" class="selected" data-term="6">6m</button><button type="button" data-term="12">12m</button></div></div><div class="emi-row"><span>Estimated monthly EMI</span><strong id="emiValue">₹4,400</strong></div><button class="primary-button wide" id="acceptOfferButton" type="button">Accept this offer <span>→</span></button></div>
+            </div>
+            <p class="tiny-note">Illustrative calculation for an academic prototype. Final terms would depend on a regulated lender’s assessment.</p>
+            <button class="text-button back-button" type="button" data-back="eligibility">← Adjust details</button>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="acceptance" id="acceptance">
+          <div class="journey-layout compact">
+            <aside class="journey-aside">
+              <p class="eyebrow"><span class="eyebrow-line"></span> Step 06 of 07</p>
+              <h2>One last<br /><em>yes.</em></h2>
+              <p>Read the demo agreement summary, then confirm your intent to continue.</p>
+              <div class="signature-mark">SN<span>✓</span></div>
+            </aside>
+            <div class="form-panel">
+              <div class="progress-track"><span style="width:84%"></span></div>
+              <p class="panel-kicker">Digital acceptance</p>
+              <h3>Confirm your loan agreement</h3>
+              <div class="agreement-box"><div><span>Loan amount</span><strong id="agreementAmount">₹25,000</strong></div><div><span>Tenure</span><strong id="agreementTerm">6 months</strong></div><div><span>Estimated EMI</span><strong id="agreementEmi">₹4,400</strong></div><p>By continuing, you acknowledge this is a simulated agreement for demonstration only. No legal or financial obligation is created.</p></div>
+              <label class="check-row agreement-check"><input id="agreementCheck" type="checkbox" /><span class="custom-check">✓</span><span><strong>I have read and accept the demo agreement</strong><small>No real loan will be created.</small></span></label>
+              <p class="field-hint error-message" id="agreementHint"></p>
+              <button class="primary-button wide" id="acceptanceButton" type="button">Confirm &amp; disburse demo funds <span>→</span></button>
+              <button class="text-button back-button" type="button" data-back="offer">← Back</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="disbursement" id="disbursement">
+          <div class="success-shell">
+            <div class="success-icon"><span>✓</span></div>
+            <p class="eyebrow centered"><span class="eyebrow-line"></span> Step 07 of 07 · Complete</p>
+            <h2>Your demo funds are<br /><em>on the way.</em></h2>
+            <p class="success-copy">We’ve simulated a UPI transfer to your demo account. You’re all set.</p>
+            <div class="transfer-card"><div class="transfer-status"><span class="status-dot"></span><span>Simulated transfer successful</span><strong>₹<span id="disbursedAmount">25,000</span></strong></div><div class="transfer-details"><div><span>Reference ID</span><strong>GC-DEMO-2604</strong></div><div><span>UPI ID</span><strong>demo@upi</strong></div><div><span>Date</span><strong>Today</strong></div></div></div>
+            <button class="primary-button" id="dashboardButton" type="button">View my dashboard <span>→</span></button>
+            <p class="disclaimer centered"><span>ⓘ</span> This is a simulated disbursement. No bank or UPI network was contacted.</p>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="dashboard" id="dashboard">
+          <div class="dashboard-shell">
+            <div class="dashboard-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> GigCredit dashboard</p><h2>Good to see you,<br /><em>Sourav.</em></h2></div><span class="profile-avatar">SN</span></div>
+            <div class="dashboard-grid"><div class="balance-card"><div class="balance-head"><span>Active demo loan</span><span class="active-pill">Active</span></div><strong id="dashboardAmount">₹25,000</strong><p>Outstanding balance · ₹25,000</p><div class="balance-progress"><span></span></div><div class="balance-foot"><span>Next payment</span><strong id="dashboardNext">₹4,400 · 05 Jan</strong></div></div><div class="quick-card"><span class="card-label">Your journey</span><div class="journey-complete"><div class="completion-ring">✓</div><div><strong>All steps complete</strong><small>Demo application approved</small></div></div><button class="secondary-button" id="newDemoButton" type="button">Start a new demo</button></div></div>
+            <div class="schedule-card"><div class="card-heading"><div><span class="card-label">Repayment plan</span><h3>6-month schedule</h3></div><span class="schedule-total">₹26,400 total</span></div><div class="schedule-list"><div class="schedule-row paid"><span class="schedule-check">✓</span><div><strong>Payment 1</strong><small>05 Jan · Paid in demo</small></div><strong>₹4,400</strong></div><div class="schedule-row"><span class="schedule-number">2</span><div><strong>Payment 2</strong><small>05 Feb · Upcoming</small></div><strong>₹4,400</strong></div><div class="schedule-row"><span class="schedule-number">3</span><div><strong>Payment 3</strong><small>05 Mar · Upcoming</small></div><strong>₹4,400</strong></div><button class="text-button show-more" type="button" id="showSchedule">Show full schedule <span>↓</span></button></div></div>
+            <p class="tiny-note centered">GigCredit is a classroom prototype created by Sourav Nayak for Option 1 of the fintech assignment.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer"><span>GigCredit</span><span>Academic prototype · Simulated only</span></footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
